@@ -10,4 +10,12 @@
     <string name="date">Date</string>
     <string name="items_currently_available">Items currently available:</string>
     <string name="todo">TODO</string>
+    <string name="sell_an_item">Sell an item</string>
+    <string name="consider_it_sold">\'\'Consider it sold\'\'</string>
+    <string name="item_name">Item name</string>
+    <string name="item_price_zar">Item price (ZAR)</string>
+    <string name="enter_product_description">Enter product description</string>
+    <string name="please_tell_us_more_about_your_product">Please tell us more about your product:</string>
+    <string name="sell_my_item3">Sell my item!</string>
+    <string name="todo2">TODO</string>
 </resources>

@@ -39,5 +39,6 @@ public class MainActivity extends AppCompatActivity {
 
         ImageView img= (ImageView) findViewById(R.id.bodylogo);
         img.setImageResource(R.drawable.logo);
+
     }
 }
