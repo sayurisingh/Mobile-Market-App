@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Mobile Market</string>
+    <string name="marketable" />
+    <string name="sell_my_item">\n</string>
+    <string name="sell_my_item2">Sell my item</string>
+    <string name="marketable2">Marketable</string>
+    <string name="product_name">Product Name</string>
+    <string name="price">price</string>
+    <string name="seller">Seller</string>
+    <string name="date">Date</string>
+    <string name="items_currently_available">Items currently available:</string>
+    <string name="todo">TODO</string>
 </resources>
