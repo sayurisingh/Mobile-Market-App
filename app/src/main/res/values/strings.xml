@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">MobileMarket</string>
+    <string name="marketable" />
+    <string name="sell_my_item">\n</string>
+    <string name="sell_my_item2">Sell my item</string>
+    <string name="marketable2">Marketable</string>
+    <string name="product_name">Product Name</string>
+    <string name="price">price</string>
+    <string name="seller">Seller</string>
+    <string name="date">Date</string>
+    <string name="items_currently_available">Items currently available:</string>
+    <string name="todo">TODO</string>
+    <string name="sell_an_item">Sell an item</string>
+    <string name="consider_it_sold">\'\'Consider it sold\'\'</string>
+    <string name="item_name">Item name</string>
+    <string name="item_price_zar">Item price (ZAR)</string>
+    <string name="enter_product_description">Enter product description</string>
+    <string name="please_tell_us_more_about_your_product">Please tell us more about your product:</string>
+    <string name="sell_my_item3">Sell my item!</string>
+    <string name="todo2">TODO</string>
+    <string name="rate_this_product">Rate this product</string>
+    <string name="i_rate_this_product">I rate this product</string>
+    <string name="rating">Rating:</string>
+    <string name="enter_your_experience_with_product">Enter your experience with product</string>
+    <string name="please_provide_some_brief_feedback_for_the_seller_of_this_product_this_will_only_be_available_to_the_seller_not_other_buyers_optional">Please provide some brief feedback for the seller of this product. This will only be available to the seller, not other buyers. THIS IS OPTIONAL.</string>
+    <string name="submit_rating">Submit rating</string>
+</resources>

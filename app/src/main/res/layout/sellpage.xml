@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <TextView
+        android:id="@+id/headingTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/sell_an_item"
+        android:textSize="30sp"
+        android:textColor="#00cc66"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="30dp"
+        android:textStyle="bold" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/headingTextView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:backgroundTint="#00cc66"
+        android:orientation="vertical">
+        <EditText
+            android:id="@+id/edtName"
+            android:layout_marginStart="50dp"
+            android:layout_height="48dp"
+            android:layout_width="wrap_content"
+            android:hint="@string/item_name"
+            android:inputType="text"
+            android:padding="10dp"
+
+            />
+        <EditText
+            android:id="@+id/edtPrice"
+            android:layout_marginStart="50dp"
+            android:layout_height="48dp"
+            android:layout_width="wrap_content"
+            android:hint="@string/item_price_zar"
+            android:inputType="numberDecimal"
+            android:padding="10dp"
+
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/please_tell_us_more_about_your_product"
+            android:layout_marginStart="50dp"
+            android:padding="10dp" />
+        <EditText
+            android:id="@+id/edtDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/enter_product_description"
+            android:inputType="textMultiLine"
+            android:lines="5"
+            android:maxLines="10"
+            android:scrollbars="vertical"
+            android:padding="10dp"
+            android:textColor="#000000"
+            android:background="@android:drawable/edit_text"
+
+            />
+        <Button
+            android:id="@+id/btnSell"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:layout_marginTop="60dp"
+            android:layout_gravity="center"
+            android:backgroundTint="#00cc66"
+            android:text="@string/sell_my_item3"
+            />
+        <ImageView
+            android:id="@+id/sellpagelogo"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:contentDescription="@string/todo2" />
+
+    </LinearLayout>
+    <TextView
+        android:id="@+id/consider"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/consider_it_sold"
+        android:textSize="30sp"
+        android:fontFamily="@font/kugile"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="30dp"
+        android:textStyle="bold" />
+</androidx.constraintlayout.widget.ConstraintLayout>
