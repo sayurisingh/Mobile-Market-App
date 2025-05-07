@@ -7,9 +7,8 @@ public class Product {
     private String description;
     private String date;
     private String username;
-    private float averageRating; // Add this for the rating
+    private float averageRating;
 
-    // Constructor to initialize all fields
     public Product(String productId, String name, String price, String description, String date, String username, float averageRating) {
         this.productId = productId;
         this.name = name;
@@ -20,7 +19,6 @@ public class Product {
         this.averageRating = averageRating;
     }
 
-    // Getter and Setter methods
     public String getProductId() {
         return productId;
     }
@@ -49,4 +47,3 @@ public class Product {
         return averageRating;
     }
 }
-

@@ -2,7 +2,6 @@ package com.example.mobilemarket;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -22,7 +21,7 @@ public class SellPage extends AppCompatActivity {
     EditText edtName, edtPrice, edtDescription;
     Button btnSubmit;
 
-    String userId; // This should be passed from login/home screen
+    String userId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,11 +31,9 @@ public class SellPage extends AppCompatActivity {
         edtName = findViewById(R.id.edtName);
         edtPrice = findViewById(R.id.edtPrice);
         edtDescription = findViewById(R.id.edtDescription);
-        btnSubmit = findViewById(R.id.btnSell); // add android:id="btnSell" to the Button in XML
+        btnSubmit = findViewById(R.id.btnSell);
 
-        // Retrieve user ID from Intent
-        Intent intent = getIntent();
-        userId = intent.getStringExtra("user_id"); // assuming you passed this after login
+        userId = getIntent().getStringExtra("user_id");
 
         btnSubmit.setOnClickListener(view -> {
             String name = edtName.getText().toString().trim();
@@ -52,12 +49,13 @@ public class SellPage extends AppCompatActivity {
     }
 
     private void submitProduct(String name, String price, String description) {
-        String url = "https://lamp.ms.wits.ac.za/home/s2859841/sell_product.php"; // Replace with your real server path
+        String url = "https://lamp.ms.wits.ac.za/home/s2859841/sell_products.php";
 
         StringRequest request = new StringRequest(Request.Method.POST, url,
                 response -> {
                     Toast.makeText(SellPage.this, "Product posted!", Toast.LENGTH_LONG).show();
-                    finish(); // go back to previous screen
+                    setResult(RESULT_OK);
+                    finish();
                 },
                 error -> Toast.makeText(SellPage.this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show()
         ) {

@@ -1,10 +1,13 @@
 package com.example.mobilemarket;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,54 +31,66 @@ public class Home extends AppCompatActivity {
     private List<Product> productList;
     private RecyclerView recyclerView;
 
+    private String userId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.body);
 
-        // Initialize views
+        userId = getIntent().getStringExtra("user_id");
+
+        Button btnSell = findViewById(R.id.btnSell);
+        btnSell.setOnClickListener(v -> {
+            Intent intent = new Intent(Home.this, SellPage.class);
+            intent.putExtra("user_id", userId);
+            startActivityForResult(intent, 1);
+        });
+
         progressBar = findViewById(R.id.progressBar);
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        // Initialize data
         productList = new ArrayList<>();
         adapter = new ProductAdapter(productList);
         recyclerView.setAdapter(adapter);
 
-        // Fetch products
         fetchProducts();
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1 && resultCode == RESULT_OK) {
+            productList.clear();
+            fetchProducts();
+        }
+    }
+
     private void fetchProducts() {
-        String url = "https://lamp.ms.wits.ac.za/home/s2859841/get_products.php";  // Update this with your server URL
+        String url = "https://lamp.ms.wits.ac.za/home/s2859841/get_products.php";
 
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
                         try {
-                            // Parse the response JSON array
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject productObject = response.getJSONObject(i);
                                 Product product = new Product(
-                                        productObject.getString("Product_Id"),
+                                        productObject.getString("Product_ID"),
                                         productObject.getString("Product_Name"),
                                         productObject.getString("Product_Price"),
                                         productObject.getString("Product_Description"),
                                         productObject.getString("Date_posted"),
                                         productObject.getString("User_Username"),
-                                        (float) productObject.getDouble("Average_Rating")  // Parse average rating
+                                        (float) productObject.getDouble("Average_Rating")
                                 );
-
-                                // Add product to the list
                                 productList.add(product);
                             }
 
-                            // Notify adapter that the data has changed
                             adapter.notifyDataSetChanged();
-                            progressBar.setVisibility(View.GONE);  // Hide progress bar after data is loaded
-
+                            progressBar.setVisibility(View.GONE);
                         } catch (JSONException e) {
                             e.printStackTrace();
                             Toast.makeText(Home.this, "Error parsing products", Toast.LENGTH_SHORT).show();
@@ -85,14 +100,11 @@ public class Home extends AppCompatActivity {
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle error
                         Toast.makeText(Home.this, "Error fetching products: " + error.getMessage(), Toast.LENGTH_SHORT).show();
-                        progressBar.setVisibility(View.GONE);  // Hide progress bar on error
+                        progressBar.setVisibility(View.GONE);
                     }
                 });
 
-        // Add the request to the Volley request queue
         Volley.newRequestQueue(this).add(jsonArrayRequest);
     }
-
 }

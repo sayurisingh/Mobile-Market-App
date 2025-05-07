@@ -23,8 +23,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".Home" />
+        <activity android:name=".SellPage" />
+
         <activity android:name=".CreateAcc">
-            <!-- Specify if you want to add an explicit launch mode here -->
+
         </activity>
 
         <meta-data

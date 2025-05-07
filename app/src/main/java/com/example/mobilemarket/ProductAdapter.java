@@ -25,7 +25,6 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         return new ProductViewHolder(view);
     }
 
-
     @Override
     public void onBindViewHolder(ProductViewHolder holder, int position) {
         Product product = productList.get(position);
@@ -34,9 +33,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         holder.description.setText(product.getDescription());
         holder.date.setText(product.getDate());
         holder.username.setText(product.getUsername());
-        holder.ratingBar.setRating(product.getAverageRating()); // Set the rating on the RatingBar
+        holder.ratingBar.setRating(product.getAverageRating());
     }
-
 
     @Override
     public int getItemCount() {
