@@ -3,6 +3,7 @@ package com.example.mobilemarket;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -41,15 +42,48 @@ public class CreateAcc extends AppCompatActivity {
             Log.d("CreateAcc", "Email: " + email);
             Log.d("CreateAcc", "Password: " + password);
 
-            if (TextUtils.isEmpty(username) || TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
-                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-                return;
+            if (!validateInput(username, email, password)) {
+                return; // Stop if validation fails
             }
 
             registerUser(username, email, password);
         });
+        Button backBtn = findViewById(R.id.back);
+        backBtn.setOnClickListener(v -> {
+            finish();
+        });
     }
 
+    private boolean validateInput(String username, String email, String password) {
+        boolean valid = true;
+
+        if (TextUtils.isEmpty(username)) {
+            etCreateUsername.setError("Username is required");
+            valid = false;
+        }
+
+        if (TextUtils.isEmpty(email)) {
+            etEmail.setError("Email is required");
+            valid = false;
+        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.setError("Enter a valid email address");
+            valid = false;
+        }
+
+        if (TextUtils.isEmpty(password)) {
+            etCreatePassword.setError("Password is required");
+            valid = false;
+        } else if (password.length() < 6) {
+            etCreatePassword.setError("Password must be at least 6 characters");
+            valid = false;
+        }
+
+        if (!valid) {
+            Toast.makeText(this, "Please correct the above errors", Toast.LENGTH_SHORT).show();
+        }
+
+        return valid;
+    }
     private void registerUser(String username, String email, String password) {
         String url = "https://lamp.ms.wits.ac.za/home/s2859841/register.php";
 

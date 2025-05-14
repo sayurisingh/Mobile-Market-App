@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Home extends AppCompatActivity {
+
     private ProductAdapter adapter;
     private ProgressBar progressBar;
     private List<Product> productList;
@@ -77,6 +78,7 @@ public class Home extends AppCompatActivity {
                         try {
                             for (int i = 0; i < response.length(); i++) {
                                 JSONObject productObject = response.getJSONObject(i);
+
                                 Product product = new Product(
                                         productObject.getString("Product_ID"),
                                         productObject.getString("Product_Name"),

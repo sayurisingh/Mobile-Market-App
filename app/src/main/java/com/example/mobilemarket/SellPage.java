@@ -34,6 +34,10 @@ public class SellPage extends AppCompatActivity {
         btnSubmit = findViewById(R.id.btnSell);
 
         userId = getIntent().getStringExtra("user_id");
+        Button backButton = findViewById(R.id.back2);
+        backButton.setOnClickListener(view -> {
+            finish();
+        });
 
         btnSubmit.setOnClickListener(view -> {
             String name = edtName.getText().toString().trim();
