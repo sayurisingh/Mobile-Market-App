@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#FFFFFF"
     tools:context=".MainActivity">
 
-
+    <!-- Top Banner -->
     <LinearLayout
         android:id="@+id/toplayout"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_width="418dp"
+        android:layout_height="142dp"
         android:background="#3C00CC66"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
@@ -21,93 +22,116 @@
         <TextView
             android:id="@+id/tvLoginbanner"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="50dp"
-            android:fontFamily="@font/roboto"
+            android:layout_height="77dp"
+            android:layout_marginTop="60dp"
+            android:fontFamily="@font/poppins_bold"
             android:gravity="center"
             android:text="Marketable"
             android:textColor="#000000"
-            android:textSize="55sp"
+            android:textSize="60sp"
             android:textStyle="bold" />
-
     </LinearLayout>
 
+    <!-- Username Field -->
     <EditText
         android:id="@+id/edtUsername"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="55dp"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="40dp"
-        android:hint="Enter Username"
+        android:layout_marginTop="50dp"
+        android:background="@drawable/edit_text_bg"
+        android:hint="Username"
         android:inputType="text"
+        android:padding="16dp"
+        android:textColorHint="#888888"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toplayout" />
 
+    <!-- Password Field -->
     <EditText
         android:id="@+id/edtPassword"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="55dp"
+        android:layout_marginTop="20dp"
         android:layout_marginHorizontal="32dp"
-        android:layout_marginTop="30dp"
-        android:hint="Enter Password"
+        android:hint="Password"
+        android:padding="16dp"
+        android:textColorHint="#888888"
+        android:background="@drawable/edit_text_bg"
         android:inputType="textPassword"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edtUsername"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/edtUsername" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-
+    <!-- Login Button -->
     <Button
         android:id="@+id/btnLogin"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:backgroundTint="#00CC66"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginHorizontal="32dp"
+
         android:text="Login"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:background="@drawable/button_bg"
+        app:layout_constraintTop_toBottomOf="@id/edtPassword"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/edtPassword" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
-
+    <!-- No Account Info -->
     <TextView
         android:id="@+id/tvNoAcc"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="25dp"
-        android:text="Don't have an account"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"
+        android:text="Don't have an account?"
+        android:textColor="#555555"
+        android:textSize="14sp"
+        app:layout_constraintTop_toBottomOf="@id/btnLogin"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnLogin" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tvNoAccountTwo"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="4dp"
         android:text="Create one here"
-        app:layout_constraintTop_toBottomOf="@id/tvNoAcc"
+        android:textColor="#555555"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvNoAcc" />
 
-
+    <!-- Create Account Button -->
     <Button
         android:id="@+id/btnCreateAcc"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="32dp"
         android:layout_marginTop="16dp"
-        android:text="Create Account"
+        android:background="@drawable/button_bg"
         android:backgroundTint="#00CC66"
-        app:layout_constraintTop_toBottomOf="@id/tvNoAccountTwo"
+        android:text="Create Account"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/tvNoAccountTwo" />
 
-
+    <!-- Logo Image -->
     <ImageView
         android:id="@+id/image"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_marginTop="30dp"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="32dp"
+        android:contentDescription="App Logo"
+        android:scaleType="centerInside"
         android:src="@drawable/logo"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnCreateAcc" />
