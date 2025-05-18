@@ -11,48 +11,62 @@
         android:id="@+id/productName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="20sp"
+        android:textSize="35sp"
         android:textColor="#000000"
         android:text="@string/product_name" />
+
     <TextView
         android:id="@+id/productUsername"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="20sp"
+        android:textSize="27sp"
         android:textColor="#000000"
         android:text="@string/seller"
+
         android:layout_marginTop="4dp"/>
-    <TextView
-        android:id="@+id/productPrice"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/price"
-        android:textColor="#00cc66"
-        android:textSize="20sp"
-        android:layout_marginTop="4dp"/>
-    <TextView
-        android:id="@+id/productDate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/date"
-        android:textColor="#00cc66"
-        android:textSize="20sp"
-        android:layout_marginTop="4dp"/>
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/productPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/price"
+            android:textSize="20sp"
+            android:layout_marginTop="4dp"/>
+
+        <TextView
+            android:id="@+id/productDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="4dp"
+
+            android:text="@string/date"
+            android:textSize="20sp" />
+
+    </LinearLayout>
+
     <TextView
         android:id="@+id/productDescription"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Description"
+        android:layout_marginTop="10dp"
         android:textSize="14sp" />
 
     <RatingBar
         android:id="@+id/ratingBar"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginTop="8dp"
+        android:isIndicator="true"
         android:numStars="5"
         android:rating="0"
-        android:stepSize="0.1"
-        android:isIndicator="true"
-        android:layout_marginTop="8dp"/>
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:stepSize="0.5"
+        android:transformPivotX="0dp" />
 
 </LinearLayout>

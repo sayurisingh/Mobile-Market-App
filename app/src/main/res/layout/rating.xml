@@ -1,73 +1,100 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="10dp"
-    >
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/rate_this_product"
-        android:textSize="35sp"
-        android:layout_gravity="center"
-        android:textColor="#00cc66"
-        android:fontFamily="@font/kugile"
-        android:layout_marginTop="35dp"
-        />
+    android:background="#FFFFFF">
 
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/rating"
-            android:layout_marginTop="25dp"
-            android:layout_marginStart="20dp"
-            android:textSize="25sp"/>
-        <RatingBar
-            android:id="@+id/rating"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            style="?android:attr/ratingBarStyleSmall"
-            android:numStars="5"
-            android:layout_marginTop="35dp"
-            android:layout_marginStart="15dp"
-            android:stepSize="0.1"
-            android:isIndicator="true" />
-
-
-    </LinearLayout>
-    <TextView
-        android:layout_marginTop="50dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/please_provide_some_brief_feedback_for_the_seller_of_this_product_this_will_only_be_available_to_the_seller_not_other_buyers_optional"
-        />
-    <EditText
-        android:id="@+id/edtDescriptionRating"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/enter_your_experience_with_product"
-        android:inputType="textMultiLine"
-        android:lines="5"
-        android:maxLines="10"
-        android:scrollbars="vertical"
-        android:padding="10dp"
-        android:textColor="#000000"
-        android:background="@android:drawable/edit_text"
+        android:orientation="vertical">
 
-        />
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/submit_rating"
-        android:backgroundTint="#00cc66"
-        android:padding="10dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginStart="15dp"/>
+        <!-- Green Banner (Full Width, No Margins) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="#00cc66"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="16dp">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rate_this_product"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-</LinearLayout>
+        <!-- Content section (with horizontal padding) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Rating Label and Stars -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_gravity="center"
+                android:layout_marginBottom="30dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rating"
+                    android:textSize="20sp"
+                    android:layout_marginEnd="10dp"
+                    android:textColor="#000000" />
+
+                <RatingBar
+                    android:id="@+id/rating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:numStars="5"
+                    android:stepSize="0.1"
+                    android:isIndicator="true"
+                    style="?android:attr/ratingBarStyleSmall" />
+            </LinearLayout>
+
+            <!-- Feedback Label -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/please_provide_some_brief_feedback_for_the_seller_of_this_product_this_will_only_be_available_to_the_seller_not_other_buyers_optional"
+                android:textSize="14sp"
+                android:textColor="#000000"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Feedback Input -->
+            <EditText
+                android:id="@+id/edtDescriptionRating"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/enter_your_experience_with_product"
+                android:inputType="textMultiLine"
+                android:minLines="5"
+                android:maxLines="10"
+                android:scrollbars="vertical"
+                android:padding="10dp"
+                android:textColor="#000000"
+                android:background="@android:drawable/edit_text" />
+
+            <!-- Submit Button -->
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/submit_rating"
+                android:backgroundTint="#00cc66"
+                android:textColor="#FFFFFF"
+                android:layout_gravity="center"
+                android:layout_marginTop="25dp"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="10dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

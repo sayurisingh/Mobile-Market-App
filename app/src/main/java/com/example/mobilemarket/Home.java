@@ -48,7 +48,7 @@ public class Home extends AppCompatActivity {
             startActivityForResult(intent, 1);
         });
 
-        progressBar = findViewById(R.id.progressBar);
+//        progressBar = findViewById(R.id.progressBar);
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
