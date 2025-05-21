@@ -21,18 +21,19 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
     @NonNull
     @Override
     public ProductViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_card, parent, false);
         return new ProductViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(ProductViewHolder holder, int position) {
         Product product = productList.get(position);
+
         holder.name.setText(product.getName());
-        holder.price.setText(product.getPrice());
-        holder.description.setText(product.getDescription());
+        holder.username.setText("Seller: " + product.getUsername());
+        holder.price.setText("R" + product.getPrice());
         holder.date.setText(product.getDate());
-        holder.username.setText(product.getUsername());
+        holder.description.setText(product.getDescription());
         holder.ratingBar.setRating(product.getAverageRating());
     }
 
@@ -41,7 +42,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         return productList.size();
     }
 
-    public class ProductViewHolder extends RecyclerView.ViewHolder {
+    public static class ProductViewHolder extends RecyclerView.ViewHolder {
         TextView name, price, description, date, username;
         RatingBar ratingBar;
 

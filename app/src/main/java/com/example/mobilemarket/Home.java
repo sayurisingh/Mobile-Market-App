@@ -7,14 +7,13 @@ import android.widget.Button;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
 
@@ -31,24 +30,39 @@ public class Home extends AppCompatActivity {
     private ProgressBar progressBar;
     private List<Product> productList;
     private RecyclerView recyclerView;
-
     private String userId;
 
-    @Override
+
+    private final ActivityResultLauncher<Intent> sellLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+                        if (result.getResultCode() == RESULT_OK) {
+                            productList.clear();
+                            fetchProducts(); // ✅ Refresh the product list
+                        }
+                    });
+
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.body);
 
+        // ✅ Get user_id passed from login
         userId = getIntent().getStringExtra("user_id");
 
+        // ✅ Show confirmation Toast (for debugging)
+        //Toast.makeText(this, "Home received user_id = " + userId, Toast.LENGTH_SHORT).show();
+
+        // ✅ Set up "Sell My Item" button
         Button btnSell = findViewById(R.id.btnSell);
         btnSell.setOnClickListener(v -> {
             Intent intent = new Intent(Home.this, SellPage.class);
             intent.putExtra("user_id", userId);
-            startActivityForResult(intent, 1);
+            sellLauncher.launch(intent);
         });
 
-//        progressBar = findViewById(R.id.progressBar);
+        // ✅ Set up RecyclerView and Adapter
+        progressBar = findViewById(R.id.progressBar);
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
@@ -56,56 +70,50 @@ public class Home extends AppCompatActivity {
         adapter = new ProductAdapter(productList);
         recyclerView.setAdapter(adapter);
 
+        // ✅ Fetch product data from server
         fetchProducts();
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 1 && resultCode == RESULT_OK) {
-            productList.clear();
-            fetchProducts();
-        }
     }
 
     private void fetchProducts() {
         String url = "https://lamp.ms.wits.ac.za/home/s2859841/get_products.php";
 
-        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(Request.Method.GET, url, null,
-                new Response.Listener<JSONArray>() {
-                    @Override
-                    public void onResponse(JSONArray response) {
-                        try {
-                            for (int i = 0; i < response.length(); i++) {
-                                JSONObject productObject = response.getJSONObject(i);
+        progressBar.setVisibility(View.VISIBLE);
 
-                                Product product = new Product(
-                                        productObject.getString("Product_ID"),
-                                        productObject.getString("Product_Name"),
-                                        productObject.getString("Product_Price"),
-                                        productObject.getString("Product_Description"),
-                                        productObject.getString("Date_posted"),
-                                        productObject.getString("User_Username"),
-                                        (float) productObject.getDouble("Average_Rating")
-                                );
-                                productList.add(product);
-                            }
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+                Request.Method.GET,
+                url,
+                null,
+                response -> {
+                    try {
+                        productList.clear();
+                        for (int i = 0; i < response.length(); i++) {
+                            JSONObject productObject = response.getJSONObject(i);
 
-                            adapter.notifyDataSetChanged();
-                            progressBar.setVisibility(View.GONE);
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                            Toast.makeText(Home.this, "Error parsing products", Toast.LENGTH_SHORT).show();
+                            Product product = new Product(
+                                    productObject.getString("Product_ID"),
+                                    productObject.getString("Product_Name"),
+                                    productObject.getString("Product_Price"),
+                                    productObject.getString("Product_Description"),
+                                    productObject.getString("Date_posted"),
+                                    productObject.getString("User_Username"),
+                                    (float) productObject.getDouble("Average_Rating")
+                            );
+                            productList.add(product);
                         }
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(Home.this, "Error fetching products: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                        adapter.notifyDataSetChanged();
+                        //Toast.makeText(Home.this, "Loaded " + productList.size() + " items", Toast.LENGTH_SHORT).show();
+                    } catch (JSONException e) {
+                        Toast.makeText(Home.this, "Error parsing products", Toast.LENGTH_SHORT).show();
+                        e.printStackTrace();
+                    } finally {
                         progressBar.setVisibility(View.GONE);
                     }
-                });
+                },
+                error -> {
+                    Toast.makeText(Home.this, "Error fetching products: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                    progressBar.setVisibility(View.GONE);
+                }
+        );
 
         Volley.newRequestQueue(this).add(jsonArrayRequest);
     }

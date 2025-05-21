@@ -1,7 +1,7 @@
 package com.example.mobilemarket;
 
 public class Product {
-    private String productId;
+    private String id;
     private String name;
     private String price;
     private String description;
@@ -9,8 +9,8 @@ public class Product {
     private String username;
     private float averageRating;
 
-    public Product(String productId, String name, String price, String description, String date, String username, float averageRating) {
-        this.productId = productId;
+    public Product(String id, String name, String price, String description, String date, String username, float averageRating) {
+        this.id = id;
         this.name = name;
         this.price = price;
         this.description = description;
@@ -20,7 +20,7 @@ public class Product {
     }
 
     public String getProductId() {
-        return productId;
+        return id;
     }
 
     public String getName() {
