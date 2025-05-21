@@ -26,6 +26,8 @@
         </activity>
 
         <!-- Existing Activities -->
+        <activity android:name=".ItemView" />
+        <activity android:name=".RatingActivity" />
         <activity android:name=".MainActivity" />
         <activity android:name=".Home" />
         <activity android:name=".SellPage" />

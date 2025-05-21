@@ -110,7 +110,7 @@ public class CreateAcc extends AppCompatActivity {
                         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
 
                         if (success) {
-                            finish(); // Return to login screen
+                            finish();
                         }
 
                     } catch (JSONException e) {

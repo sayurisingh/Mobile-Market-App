@@ -1,5 +1,7 @@
 package com.example.mobilemarket;
 
+import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,10 +14,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
-    private List<Product> productList;
 
-    public ProductAdapter(List<Product> productList) {
+    private List<Product> productList;
+    private Context context;
+    private String userId;
+
+    public ProductAdapter(Context context, List<Product> productList, String userId) {
+        this.context = context;
         this.productList = productList;
+        this.userId = userId;
     }
 
     @NonNull
@@ -35,6 +42,18 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductV
         holder.date.setText(product.getDate());
         holder.description.setText(product.getDescription());
         holder.ratingBar.setRating(product.getAverageRating());
+
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, ItemView.class);
+            intent.putExtra("product_id", product.getProductId());
+            intent.putExtra("name", product.getName());
+            intent.putExtra("description", product.getDescription());
+            intent.putExtra("price", product.getPrice());
+            intent.putExtra("username", product.getUsername());
+            intent.putExtra("rating", product.getAverageRating());
+            intent.putExtra("user_id", userId);
+            context.startActivity(intent);
+        });
     }
 
     @Override

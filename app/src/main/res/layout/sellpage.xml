@@ -106,7 +106,7 @@
             android:textColor="#FFFFFF"
             android:textSize="16sp" />
 
-        <!-- Logo (Optional) -->
+        <!-- Logo -->
         <ImageView
             android:id="@+id/sellpagelogo"
             android:layout_width="150dp"

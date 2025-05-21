@@ -5,8 +5,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RatingBar;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import java.util.List;
 
 public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewViewHolder> {
@@ -18,7 +20,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewView
     }
 
     public static class ReviewViewHolder extends RecyclerView.ViewHolder {
-        TextView textUsername, textReviewDate;
+        TextView textUsername, textReviewDate, textComment;
         RatingBar ratingBar;
 
         public ReviewViewHolder(View itemView) {
@@ -26,6 +28,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewView
             ratingBar = itemView.findViewById(R.id.ratingBar);
             textUsername = itemView.findViewById(R.id.textUsername);
             textReviewDate = itemView.findViewById(R.id.textReviewDate);
+            textComment = itemView.findViewById(R.id.textReviewComment);
         }
     }
 
@@ -43,6 +46,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewView
         holder.ratingBar.setRating(review.getrating());
         holder.textUsername.setText("Reviewed by: " + review.getusername());
         holder.textReviewDate.setText(review.getdate());
+        holder.textComment.setText(review.getComment());
     }
 
     @Override
